@@ -66,6 +66,8 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   release:
+    # Dependabot runs cannot read the release environment secrets (APP_CLIENT_ID/APP_PRIVATE_KEY)
+    if: github.actor != 'dependabot[bot]'
     needs:
       - test
       - lint
